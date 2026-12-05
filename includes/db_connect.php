@@ -1,12 +1,16 @@
 <?php
 // Must use a database(SQL or NoSQL)
-$db_host = "localhost";
-$db_user = "root";
-$db_pass = "root";
-$db_name = "tabsplit";
+$db = 'dbjfoyo4y5uqmv';
+$server = 'localhost';
+$userid = 'udjsng0qf6csq';
+$pw = ''; #hiding this in the GitHub, but it is included in the live site
 
-$conn = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
+$conn = new mysqli($server, $userid, $pw);
 
 if (!$conn)
     die("Database connection failed: " . mysqli_connect_error());
+
+$conn -> select_db($db);
 ?>
+
+
