@@ -21,7 +21,7 @@ while ($row = mysqli_fetch_assoc($result))
     $trips[] = $row;
 ?>
 
-<!-- Users can create a trip, invite their friends, and log expenses as they go (Airbnbs, hotels, dinners, groceries and more!). -->
+<!--users can create a trip, invite their friends, and log expenses as they go -->
 <div class="card">
     <h1>Welcome, <?php echo htmlspecialchars($_SESSION['given_name']); ?>!</h1>
     <a class="btn" href="create_trip.php">+ New Trip</a>

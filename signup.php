@@ -18,7 +18,7 @@ if (isset($_POST['submit']))
             $error = "An account with that email already exists.";
         else
         {
-            // Since the app stores user accounts, each user has an email and password
+            //since the app stores user accounts, each user has an email and password
             $hashed = password_hash($password, PASSWORD_DEFAULT);
 
             $sql = "INSERT INTO users (given_name, family_name, email, password, home_currency)

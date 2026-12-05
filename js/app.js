@@ -1,4 +1,4 @@
-// Must be interactive and transactional, and it must perform a useful service for the user
+//interactive and transactional and it must perform a useful service for the user
 
 function requireFilled(ids)
 {
@@ -32,7 +32,7 @@ function updateSplitTotal(memberIds)
     document.getElementById("split-total").innerHTML = splitTotal(memberIds).toFixed(2);
 }
 
-// If used, all contribution percentages for a group must total 100%.
+//if used, all contribution percentages for a group must total 100%.
 function validateSplit(memberIds)
 {
     var total = splitTotal(memberIds);

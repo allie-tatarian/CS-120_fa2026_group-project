@@ -8,7 +8,7 @@
     }
 ?>
 
-<!-- It’s a web app that makes it easy to split costs on group trips -->
+<!--web app that makes it easy to split costs on group trips -->
 <div class="card">
     <h1>Split trip costs without the headache.</h1>
     <p>Create a trip, invite friends, and log expenses as you go.

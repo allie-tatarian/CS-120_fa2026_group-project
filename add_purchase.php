@@ -26,7 +26,7 @@ if (mysqli_num_rows($check) == 0)
     exit;
 }
 
-// Every member of the group has the same home currency
+//every member of the group has the same home currency
 $home_result = mysqli_query($conn, "SELECT home_currency FROM users WHERE user_id = $user_id");
 $home = mysqli_fetch_assoc($home_result);
 $home_currency = $home['home_currency'];
@@ -75,7 +75,7 @@ if (isset($_POST['submit']))
 <div class="card">
     <h1>Add an Expense</h1>
     <?php if (!empty($error)) echo "<p class='error'>$error</p>"; ?>
-    <!-- A user adds a purchase and enters trip_cost plus purchase_currency -->
+    <!-- a user adds a purchase and enters trip cost plus currency of purchase -->
     <form method="post" action="add_purchase.php" onsubmit="return requireFilled(['purchase_nickname','trip_cost','purchase_date'])">
         <input type="hidden" name="trip_id" value="<?php echo $trip_id; ?>">
 

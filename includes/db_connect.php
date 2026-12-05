@@ -1,6 +1,5 @@
 <?php
 // Must use a database(SQL or NoSQL)
-// Fill these in to match your local/hosted MySQL setup.
 $db_host = "localhost";
 $db_user = "root";
 $db_pass = "root";

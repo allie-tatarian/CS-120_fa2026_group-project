@@ -18,7 +18,7 @@ if (!isset($_GET['trip_id']) || !is_numeric($_GET['trip_id']))
 $trip_id = intval($_GET['trip_id']);
 $user_id = $_SESSION['user_id'];
 
-// make sure the current user actually belongs to this trip
+//make sure the current user actually belongs to this trip
 $check = mysqli_query($conn, "SELECT * FROM trip_members WHERE trip_id = $trip_id AND user_id = $user_id");
 if (mysqli_num_rows($check) == 0)
 {
@@ -119,7 +119,7 @@ foreach ($members as $m)
     </script>
 </div>
 
-<!-- The trip dashboard adds up home_cost, so everyone's totals are in one currency for settling up. -->
+<!-- trip dashboard adds up home cost so everyone's totals are in one currency for settling up. -->
 <div class="card">
     <h2>Balances</h2>
     <table>
@@ -137,7 +137,7 @@ foreach ($members as $m)
     </table>
 </div>
 
-<!-- The app tracks who paid and identifies the simplest way to settle up! -->
+<!-- tracks who paid and identifies the simplest way to settle up -->
 <div class="card">
     <h2>Settle Up</h2>
     <?php

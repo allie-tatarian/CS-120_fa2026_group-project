@@ -1,6 +1,6 @@
 <?php
-// Must use an external API in real time
-// Looks up the exchange rate to convert $from currency into $to currency,
+//uses an ext api
+//looks up exchange rate
 function get_exchange_rate($from, $to)
 {
     if ($from == $to)
@@ -18,16 +18,15 @@ function get_exchange_rate($from, $to)
     return $data['rates'][$to];
 }
 
-// Actual math for splitting up tabs is done in the app using PHP/JS
-// keyed by user_id with how much that person paid / owes / their balance
+//splitting tabs done through php / js
+//key by user_id with how much that person paid / owes / their balance
 function calculate_balances($members, $purchases)
 {
     $total_cost = 0;
     foreach ($purchases as $p)
         $total_cost += $p['home_cost'];
 
-    // figure out each member's share using their contribution percentage
-    // if set otherwise splitting evenly
+    //figure out each member's share using their contribution percentage
     $has_contribution = false;
     foreach ($members as $m)
         if (isset($m['contribution']) && !empty($m['contribution']))
@@ -63,7 +62,7 @@ function calculate_balances($members, $purchases)
     return $balances;
 }
 
-// settle-up transactions, by matching the biggest debtor against the
+//settle-up transactions matching the biggest debtor 
 function simplify_debts($balances)
 {
     $creditors = array();
@@ -103,7 +102,7 @@ function simplify_debts($balances)
     return $transactions;
 }
 
-// "contribution" is an optional addition - users can set a unique contribution percentage for each group member. If used, all contribution percentages for a group must total 100%. If not used, costs will be split evenly by default.
+//"contribution" is an optional addition. users can set a unique contribution percentage for each group member. If used, all contribution percentages for a group must total 100%. If not used, costs will be split evenly by default.
 function contribution_total_is_valid($total)
 {
     return abs($total - 100) <= 0.01;

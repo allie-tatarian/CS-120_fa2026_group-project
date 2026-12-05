@@ -1,7 +1,5 @@
--- TabSplit database schema
---   1. trip_members.contribution changed from DECIMAL(0,10) (invalid: scale > precision)
---      to DECIMAL(5,2), e.g. 33.33 for 33.33%.
---   2. users.password widened from VARCHAR(50) to VARCHAR(255)
+-- TabSplit database schema - trip_members.contribution changed from DECIMAL(0,10) (invalid: scale > precision) to DECIMAL(5,2), e.g. 33.33 for 33.33%.
+--  users.password widened from VARCHAR(50) to VARCHAR(255)
 
 CREATE DATABASE IF NOT EXISTS tabsplit;
 USE tabsplit;

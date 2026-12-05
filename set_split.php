@@ -32,7 +32,7 @@ while ($row = mysqli_fetch_assoc($result))
 
 if (isset($_POST['evenly']))
 {
-    // If not used, costs will be split evenly by default.
+    //if not used, costs will be split evenly by default.
     mysqli_query($conn, "UPDATE trip_members SET contribution = NULL WHERE trip_id = $trip_id");
     set_flash("Split set back to even shares.");
     header("Location: trip.php?trip_id=$trip_id");
@@ -49,7 +49,7 @@ foreach ($member_ids as $uid)
     $total += $value;
 }
 
-// If used, all contribution percentages for a group must total 100%.
+// if used, all contribution percentages for a group must total 100%.
 if (!contribution_total_is_valid($total))
 {
     set_flash("Contribution percentages must add up to 100% (currently " . number_format($total, 2) . "%).");
