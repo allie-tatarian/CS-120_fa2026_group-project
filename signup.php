@@ -32,6 +32,7 @@ if (isset($_POST['submit']))
             {
                 $_SESSION['user_id'] = mysqli_insert_id($conn);
                 $_SESSION['given_name'] = $given_name;
+                $_SESSION['is_new_user'] = true;
                 header("Location: dashboard.php");
                 exit;
             }
@@ -42,34 +43,48 @@ if (isset($_POST['submit']))
 }
 ?>
 
-<div class="card">
-    <h1>Sign Up</h1>
-    <?php if (!empty($error)) echo "<p class='error'>$error</p>"; ?>
-    <form method="post" action="signup.php" onsubmit="return requireFilled(['given_name','family_name','email','password'])">
-        <label>First Name</label>
-        <input type="text" name="given_name" id="given_name">
+<div class="cover_image">
+    <a href="index.php" class="logo">
+        <img src="projimages/tabsplit_logo.png" alt="TabSplit Logo">
+    </a>
+    <div class="slogan">
+        <h1>Travel together. <br> Split costs smarter.</h1>
+        <p>Track shared expenses across any currency and settle up with your 
+           group in one click.</p> 
+    </div>
+    <div class="signup_card">
+        <h2>Create an account!</h2>
+        <?php if (!empty($error)) echo "<p class='error'>$error</p>"; ?>
+        <form method="post" action="signup.php" onsubmit="return requireFilled(['given_name','family_name','email','password'])">
+            <label>First Name</label>
+            <input type="text" name="given_name" id="given_name">
 
-        <label>Last Name</label>
-        <input type="text" name="family_name" id="family_name">
+            <label>Last Name</label>
+            <input type="text" name="family_name" id="family_name">
 
-        <label>Email</label>
-        <input type="email" name="email" id="email">
+            <label>Email</label>
+            <input type="email" name="email" id="email">
 
-        <label>Password</label>
-        <input type="password" name="password" id="password">
+            <label>Password</label>
+            <input type="password" name="password" id="password">
 
-        <label>Home Currency</label>
-        <select name="home_currency" id="home_currency">
-            <option value="USD">USD</option>
-            <option value="EUR">EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="CAD">CAD</option>
-            <option value="JPY">JPY</option>
-            <option value="AUD">AUD</option>
-        </select>
+            <label>Home Currency</label>
+            <select name="home_currency" id="home_currency">
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="GBP">GBP</option>
+                <option value="CAD">CAD</option>
+                <option value="JPY">JPY</option>
+                <option value="AUD">AUD</option>
+            </select>
 
-        <input type="submit" name="submit" value="Create Account">
-    </form>
+            <input type="submit" name="submit" value="Create Account">
+        </form>
+
+        <p class="login">
+            Already have an account? <a href="login.php">Log in</a>
+        </p>
+    </div>
 </div>
 
 <?php include "includes/footer.php"; ?>

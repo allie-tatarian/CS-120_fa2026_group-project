@@ -8,6 +8,13 @@ body {
     font-family: "Helvetica Neue", Arial, sans-serif;
     background-color: #f5f6fa;
     color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+body:has(.cover_image) .site-header {
+    display: none;
 }
 
 a {
@@ -36,27 +43,145 @@ a {
     margin-left: 16px;
 }
 
-/* main content */
-main {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 24px 16px;
+/*footer*/
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px;
+    background-color: #1a365d;
+    font-size: 0.9rem;
+    margin-top: auto;
 }
 
-.site-footer {
+.site-footer h2 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.name_contact {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.contact_info {
+    margin: 0 auto; 
     text-align: center;
-    padding: 16px;
-    color: #777;
-    font-size: 0.85em;
+}
+
+.contact_info p {
+    margin: 4px 0;
+    color: #fff;
+}
+
+.socials a {
+    margin-left: 12px;
+}
+
+/*sign up page*/
+.cover_image {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 100vh;
+    background: url('../projimages/group_trip.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 2rem 6%;
+}
+
+.cover_image .logo {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+}
+
+.cover_image .logo img {
+    height: 280px;
+    width: auto;
+    margin-top: -55px;  
+    margin-left: -65px;
+}
+
+.slogan {
+    max-width: 480px;
+    margin-bottom: 180px;
+}
+
+.slogan h1 {
+    font-size: 2.75rem;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.slogan p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #fff;
+}
+
+.signup_card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 440px;
+    padding: 2.5rem;
+    border-radius: 14px;
+    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+}
+
+.signup_card h2 {
+    margin: 0 0 0.35rem 0;
+    font-size: 1.65rem;
+}
+
+.signup_card input[type="submit"] {
+    background-color: #dd6b20;
+    width: 50%;
+    font-weight: bold;
 }
 
 /*cards*/
 .card {
     background: #fff;
-    border-radius: 8px;
-    padding: 20px;
-    margin-bottom: 20px;
+    max-width: 780px;
+    margin: 36px auto;
+    padding: 32px 36px;
+    border-radius: 12px;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    border-top: 5px solid #1a365d;
+}
+
+/*create trip*/
+.trip_info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.actions input[type="submit"] {
+    margin-top: 0;
+    background-color: #dd6b20;
+    font-weight: bold;
+}
+
+.actions a {
+    color: #64748b;
+    font-weight: bold;
 }
 
 h1, h2, h3 {
@@ -105,7 +230,156 @@ form input[type="submit"]:hover,
     font-weight: bold;
 }
 
-/*trip list*/
+/*user dashboard*/
+.trip_overview, .card {
+    padding-left: 32px;
+    padding-right: 32px;
+}
+
+.welcome_card {
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(26, 54, 93, 0.15);
+}
+
+.welcome_card h1 {
+    color: #2a4365;
+    margin: 0 0 6px 0;
+    font-size: 1.85rem;
+}
+
+.welcome_card p {
+    margin: 0;
+    color: #2a4365;
+}
+
+.welcome_card .btn {
+    background-color: #dd6b20;
+    margin-top: 0;
+    font-weight: bold;
+    padding: 12px 20px;
+}
+
+.welcome_card .btn:hover {
+    background-color: #c05621;
+}
+
+.trip_overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.trip_overview h2 {
+    grid-column: 1 / -1;
+    margin: 0 0 4px 0;
+    font-size: 1.25rem;
+}
+
+.trip_overview .active, .trip_overview .planned, .trip_overview .past {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-left: 4px solid transparent;
+}
+
+.trip_overview .active  { border-left-color: #2f855a; }
+.trip_overview .planned { border-left-color: #2b6cb0; }
+.trip_overview .past    { border-left-color: #718096; }
+
+.trip_label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.trip_count {
+    font-size: 1.75rem;
+    font-weight: bold;
+    color: #1a365d;
+}
+
+.trip_overview .active .trip_count  { color: #2f855a; }
+.trip_overview .planned .trip_count { color: #2b6cb0; }
+.trip_overview .past .trip_count    { color: #4a5568; }
+
+.trip_card {
+    background: #ffffff;
+    padding: 16px 32px 36px 32px;
+    margin: 24px 32px;
+    border-radius: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.trip_card h2 {
+    margin-top: 5px;
+    margin-bottom: 16px;
+    text-align: left;
+}
+
+.trip_card p {
+    text-align: center;
+    color: #64748b;
+    max-width: 420px;
+    margin: 8px auto 16px auto;
+}
+
+.trip_card h3 {
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+.trip_card .btn {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 24px auto;
+}
+
+/*trip dashboard*/
+.trip_header {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 24px 32px;
+    margin: 24px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    border-left: 5px solid #1a365d;
+}
+
+.trip_header .btn {
+    background-color: #dd6b20;
+    margin-top: 0;
+    font-weight: bold;
+    padding: 12px 20px;
+}
+
+.trip_header .btn:hover {
+    background-color: #c05621;
+}
+
+.expenses_overview {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    margin: 0 32px 28px 32px;
+    align-items: start;
+}
+
+.expenses_overview h2 {
+    margin-top: 0;
+}
+
 .trip-list {
     list-style: none;
     padding: 0;
