@@ -81,24 +81,30 @@ if (isset($_POST['submit']))
 
         <label>What was it for?</label>
         <input type="text" name="purchase_nickname" id="purchase_nickname" placeholder="e.g. Airbnb, dinner, groceries">
-
-        <label>Cost</label>
-        <input type="number" step="0.01" min="0.01" name="trip_cost" id="trip_cost">
-
-        <label>Currency</label>
-        <select name="purchase_currency" id="purchase_currency">
-            <option value="USD">USD</option>
-            <option value="EUR">EUR</option>
-            <option value="GBP">GBP</option>
-            <option value="CAD">CAD</option>
-            <option value="JPY">JPY</option>
-            <option value="AUD">AUD</option>
-        </select>
-
+        <div class="trip_info">
+            <div>
+                <label>Cost</label>
+                <input type="number" step="0.01" min="0.01" name="trip_cost" id="trip_cost">
+            </div>
+            <div>
+                <label>Currency</label>
+                <select name="purchase_currency" id="purchase_currency">
+                    <option value="USD">USD</option>
+                    <option value="EUR">EUR</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CAD">CAD</option>
+                    <option value="JPY">JPY</option>
+                    <option value="AUD">AUD</option>
+                </select>
+            </div>
+        </div>
         <label>Date</label>
         <input type="date" name="purchase_date" id="purchase_date">
 
-        <input type="submit" name="submit" value="Save Expense">
+        <div class="actions">
+            <a href="trip.php?trip_id=<?php echo $trip_id; ?>">Cancel</a>
+            <input type="submit" name="submit" value="Save Expense">
+        </div>
     </form>
 </div>
 

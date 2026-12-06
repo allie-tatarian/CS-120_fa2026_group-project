@@ -15,11 +15,15 @@ if (isset($_POST['submit']))
 {
     extract($_POST);
 
-    if (empty($trip_nickname))
-        $error = "Please give the trip a name.";
+    if(empty($trip_nickname) || empty($start_date) || empty($end_date)){
+        $error = "Please fill in the trip name and dates.";
+    } elseif($end_date < $start_date){
+        $error = "End date cannot be earlier than the start date.";
+    } 
     else
     {
-        $sql = "INSERT INTO trips (trip_nickname) VALUES ('" . mysqli_real_escape_string($conn, $trip_nickname) . "')";
+        $sql = "INSERT INTO trips (trip_nickname, start_date, end_date, home_currency)
+        VALUES ('" . mysqli_real_escape_string($conn, $trip_nickname) . "', '$start_date', '$end_date', '$home_currency')";
         mysqli_query($conn, $sql);
         // IDs set automatically at back end
         $trip_id = mysqli_insert_id($conn);
@@ -57,11 +61,23 @@ if (isset($_POST['submit']))
     <form method="post" action="create_trip.php" onsubmit="return requireFilled(['trip_nickname'])">
         <label>Trip Name</label>
         <input type="text" name="trip_nickname" id="trip_nickname" placeholder="e.g. Spring Break Lisbon">
-
+        <div class="trip_info">
+            <div>
+                <label>Start Date</label>
+                <input type="date" name="start_date" id="start_date">
+            </div>
+            <div>
+                <label>End Date</label>
+                <input type="date" name="end_date" id="end_date">
+            </div>
+        </div>
         <label>Invite Members (one email per line, they must already have a TabSplit account)</label>
         <textarea name="member_emails" rows="4" style="width:100%; padding:8px; margin-top:4px; border:1px solid #ccc; border-radius:4px;"></textarea>
 
-        <input type="submit" name="submit" value="Create Trip">
+        <div class="actions">
+            <a href="dashboard.php">Cancel</a>
+            <input type="submit" name="submit" value="Create Trip">
+        </div>
     </form>
 </div>
 
