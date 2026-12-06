@@ -22,8 +22,8 @@ if (isset($_POST['submit']))
     } 
     else
     {
-        $sql = "INSERT INTO trips (trip_nickname, start_date, end_date, home_currency)
-        VALUES ('" . mysqli_real_escape_string($conn, $trip_nickname) . "', '$start_date', '$end_date', '$home_currency')";
+        $sql = "INSERT INTO trips (trip_nickname, start_date, end_date)
+        VALUES ('" . mysqli_real_escape_string($conn, $trip_nickname) . "', '$start_date', '$end_date')";
         mysqli_query($conn, $sql);
         // IDs set automatically at back end
         $trip_id = mysqli_insert_id($conn);
