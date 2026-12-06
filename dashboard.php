@@ -8,6 +8,16 @@ if (!isset($_SESSION['user_id']))
     exit;
 }
 
+$given_name = htmlspecialchars($_SESSION['given_name']);
+$is_new_user = !empty($_SESSION['is_new_user']);
+
+if ($is_new_user) {
+    $greeting = "Welcome, " . $given_name . "!";
+    unset($_SESSION['is_new_user']);
+} else {
+    $greeting = "Welcome back, " . $given_name . "!";
+}
+
 $user_id = $_SESSION['user_id'];
 
 $sql = "SELECT trips.trip_id, trips.trip_nickname, trips.start_date, trips.end_date
