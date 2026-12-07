@@ -44,7 +44,7 @@ if (isset($_POST['submit']))
 ?>
 
 <div class="cover_image">
-    <a href="index.php" class="logo">
+    <a href="signup.php" class="logo">
         <img src="projimages/tabsplit_logo.png" alt="TabSplit Logo">
     </a>
     <div class="slogan">
