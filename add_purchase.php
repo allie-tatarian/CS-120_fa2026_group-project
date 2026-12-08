@@ -48,10 +48,10 @@ if (isset($_POST['submit']))
             $error = "Couldn't reach the exchange rate service. Please try again.";
         else
         {
-            // The server looks up the rates for purchase_currency and multiplies by the rate for the group's home_currency.
+            //server looks up the rates for purchase_currency and multiplies by the rate for the group's home_currency
             $home_cost = $trip_cost * $rate;
 
-            // The server saves trip_cost, home_cost and the rate it used to MySQL.
+            //server saves trip_cost, home_cost and the rate it used to MySQL
             $sql = "INSERT INTO purchases
                     (user_id, trip_id, purchase_nickname, purchase_currency, purchase_date, exchange_rate, trip_cost, home_cost)
                     VALUES ($user_id, $trip_id,
