@@ -6,8 +6,8 @@
                 </div>
                 <div class="contact_info">
                     <p> Email: support@tabsplit.com </p>
-                    <p> Phone: 897-983-9830 </p>
-                    <p> Address: 123 Winter Park Way, Lovely, MN 21093 </p>
+                    <p> Phone: 123-456-7890 </p>
+                    <p> Address: 123 Tufts Lane, Medford, MA 12345 </p>
                 </div>
             </div>
             <div class="socials">
