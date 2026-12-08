@@ -25,13 +25,13 @@ if (isset($_POST['submit']))
         $sql = "INSERT INTO trips (trip_nickname, start_date, end_date)
         VALUES ('" . mysqli_real_escape_string($conn, $trip_nickname) . "', '$start_date', '$end_date')";
         mysqli_query($conn, $sql);
-        // IDs set automatically at back end
+        //ids set automatically at back end
         $trip_id = mysqli_insert_id($conn);
 
-        // Users can be part of multiple groups
+        //users can be part of multiple groups
         mysqli_query($conn, "INSERT INTO trip_members (user_id, trip_id) VALUES ($user_id, $trip_id)");
 
-        // invite other members by email, one per line
+        // invite other members by email: one per line
         if (!empty($member_emails))
         {
             $emails = explode("\n", $member_emails);
