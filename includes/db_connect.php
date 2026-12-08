@@ -3,7 +3,7 @@
 $db = 'dbjfoyo4y5uqmv';
 $server = 'localhost';
 $userid = 'udjsng0qf6csq';
-$pw = ''; #hiding this in the GitHub, but it is included in the live site
+$pw = '';
 
 $conn = new mysqli($server, $userid, $pw);
 
