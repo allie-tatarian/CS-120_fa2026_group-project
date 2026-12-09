@@ -4,6 +4,7 @@
 CREATE DATABASE IF NOT EXISTS tabsplit;
 USE tabsplit;
 
+
 CREATE TABLE users (
     user_id        INT AUTO_INCREMENT PRIMARY KEY,
     given_name     VARCHAR(25)  NOT NULL,
@@ -18,6 +19,7 @@ CREATE TABLE trips (
     trip_nickname  VARCHAR(100) NOT NULL
 );
 
+
 CREATE TABLE trip_members (
     user_id      INT NOT NULL,
     trip_id      INT NOT NULL,
@@ -26,6 +28,7 @@ CREATE TABLE trip_members (
     FOREIGN KEY (user_id) REFERENCES users(user_id),
     FOREIGN KEY (trip_id) REFERENCES trips(trip_id)
 );
+
 
 CREATE TABLE purchases (
     purchase_id        INT AUTO_INCREMENT PRIMARY KEY,

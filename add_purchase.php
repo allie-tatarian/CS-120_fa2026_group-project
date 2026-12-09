@@ -16,10 +16,12 @@ if (!isset($_GET['trip_id']) && !isset($_POST['trip_id']))
 }
 
 $user_id = $_SESSION['user_id'];
+
 $trip_id = isset($_POST['trip_id']) ? intval($_POST['trip_id']) : intval($_GET['trip_id']);
 $error = "";
 
 $check = mysqli_query($conn, "SELECT * FROM trip_members WHERE trip_id = $trip_id AND user_id = $user_id");
+
 if (mysqli_num_rows($check) == 0)
 {
     header("Location: dashboard.php");
@@ -29,6 +31,7 @@ if (mysqli_num_rows($check) == 0)
 //every member of the group has the same home currency
 $home_result = mysqli_query($conn, "SELECT home_currency FROM users WHERE user_id = $user_id");
 $home = mysqli_fetch_assoc($home_result);
+
 $home_currency = $home['home_currency'];
 
 if (isset($_POST['submit']))

@@ -66,6 +66,7 @@ function calculate_balances($members, $purchases)
 function simplify_debts($balances)
 {
     $creditors = array();
+   
     $debtors = array();
 
     foreach ($balances as $uid => $b)
@@ -102,24 +103,11 @@ function simplify_debts($balances)
     return $transactions;
 }
 
-//"contribution" is an optional addition. users can set a unique contribution percentage for each group member. If used, all contribution percentages for a group must total 100%. If not used, costs will be split evenly by default.
+//"contribution" is an optional addition. users can set a unique contribution percentage for each group member. 
+//if used, all contribution percentages for a group must total 100%
+//if not used, costs will be split evenly by default
 function contribution_total_is_valid($total)
 {
     return abs($total - 100) <= 0.01;
-}
-
-function set_flash($message)
-{
-    $_SESSION['flash'] = $message;
-}
-
-function get_flash()
-{
-    if (!isset($_SESSION['flash']))
-        return "";
-
-    $message = $_SESSION['flash'];
-    unset($_SESSION['flash']);
-    return $message;
 }
 ?>

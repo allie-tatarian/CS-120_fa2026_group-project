@@ -411,7 +411,7 @@ table th, table td {
 .positive { color: #2f855a; }
 .negative { color: #c53030; }
 
-.flash {
+.message {
     background: #ebf8ff;
     color: #2a4365;
     padding: 10px 14px;

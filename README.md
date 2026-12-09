@@ -5,9 +5,9 @@ A web app for splitting group trip expenses across currencies.
 ## Setup
 
 1. Create the database by running sql/schema.sql in MySQL
-2. Edit includes/db_connect.php with your MySQL host/user/password.
+2. Edit includes/db_connect.php with your MySQL host/user/pwd.
 3. Serve the project with PHP
-4. Visit index.php in a browser.
+4. index.php in a browser
 
 ## Pages
 

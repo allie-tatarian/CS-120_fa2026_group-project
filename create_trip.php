@@ -31,7 +31,7 @@ if (isset($_POST['submit']))
         //users can be part of multiple groups
         mysqli_query($conn, "INSERT INTO trip_members (user_id, trip_id) VALUES ($user_id, $trip_id)");
 
-        // invite other members by email: one per line
+        //invite other members by email
         if (!empty($member_emails))
         {
             $emails = explode("\n", $member_emails);

@@ -49,14 +49,23 @@ while ($row = mysqli_fetch_assoc($purchases_result))
 
 $balances = calculate_balances($members, $purchases);
 $transactions = simplify_debts($balances);
-$flash = get_flash();
+$message = "";
+if (isset($_GET['msg']))
+{
+    if ($_GET['msg'] == "even")
+        $message = "Split set back to even shares.";
+    else if ($_GET['msg'] == "updated")
+        $message = "Split updated.";
+    else if ($_GET['msg'] == "invalid" && isset($_GET['total']))
+        $message = "Contribution percentages must add up to 100% (currently " . number_format(floatval($_GET['total']), 2) . "%).";
+}
 
 $member_ids = array();
 foreach ($members as $m)
     $member_ids[] = $m['user_id'];
 ?>
 
-<?php if (!empty($flash)) echo "<p class='flash'>" . htmlspecialchars($flash) . "</p>"; ?>
+<?php if (!empty($message)) echo "<p class='message'>$message</p>"; ?>
 
 <div class="trip_header">
     <div>

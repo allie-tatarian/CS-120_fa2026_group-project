@@ -1,14 +1,13 @@
 //interactive and transactional and it must perform a useful service for the user
-
 function requireFilled(ids)
 {
     for (var i = 0; i < ids.length; i++)
     {
-        var el = document.getElementById(ids[i]);
-        if (el.value.trim() == "")
+        var elem = document.getElementById(ids[i]);
+        if (elem.value.trim() == "")
         {
             alert("Please fill in all fields.");
-            el.focus();
+            elem.focus();
             return false;
         }
     }
@@ -18,9 +17,11 @@ function requireFilled(ids)
 function splitTotal(memberIds)
 {
     var total = 0;
+   
     for (var i = 0; i < memberIds.length; i++)
     {
         var val = parseFloat(document.getElementById("contrib_" + memberIds[i]).value);
+       
         if (!isNaN(val))
             total += val;
     }
@@ -30,16 +31,19 @@ function splitTotal(memberIds)
 function updateSplitTotal(memberIds)
 {
     document.getElementById("split-total").innerHTML = splitTotal(memberIds).toFixed(2);
+
 }
 
 //if used, all contribution percentages for a group must total 100%.
 function validateSplit(memberIds)
 {
     var total = splitTotal(memberIds);
+   
     if (Math.abs(total - 100) > 0.01)
     {
         alert("Contribution percentages must add up to 100% (currently " + total.toFixed(2) + "%).");
         return false;
     }
+   
     return true;
 }
