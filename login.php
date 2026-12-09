@@ -11,6 +11,8 @@ if (isset($_POST['submit']))
     $result = mysqli_query($conn, "SELECT * FROM users WHERE email = '" . mysqli_real_escape_string($conn, $email) . "'");
     $user = mysqli_fetch_assoc($result);
 
+    //https://www.php.net/manual/en/function.password-hash.php
+    //https://www.php.net/manual/en/function.password-verify.php
     if ($user && password_verify($password, $user['password']))
     {
         $_SESSION['user_id'] = $user['user_id'];
